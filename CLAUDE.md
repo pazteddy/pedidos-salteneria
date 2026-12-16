@@ -25,7 +25,7 @@ Antes de dar un cambio por terminado, deben pasar `npm test` y `npm run typechec
 
 Todo está en `src/domain/`. `pedido.ts` orquesta y depende de los demás módulos:
 
-- `calcularResumen(pedido)` primero llama a `validarPedido`, que lanza `Error` con un mensaje en español ante el primer problema. Luego calcula el subtotal, después el envío (que se basa en el subtotal) y por último el total.
+- `calcularResumen(pedido)` primero llama a `validarPedido`, que lanza `Error` con un mensaje en español ante el primer problema. Luego calcula el subtotal bruto, el descuento por yapa (`calcularDescuentoYapa`: 1 de regalo por cada 12 salteñas del mismo sabor), el envío (que se basa en el subtotal menos la yapa) y por último el total.
 - `catalogo.ts`: `CATALOGO` fijo y `buscarProducto(id)`, que lanza un error si el id no existe.
 - `zonas.ts`: `TARIFAS_ENVIO` por zona y `ENVIO_GRATIS_DESDE` (Bs 150). Una zona desconocida lanza «No hacemos envíos a la zona: …».
 - `celular.ts`: celular boliviano de 8 dígitos que empieza con 6 o 7. Acepta espacios y guiones.
